@@ -1,0 +1,1 @@
+final class AppContainer{static let shared = AppContainer();private init(){};func inject(_ controller:LeadsViewController){controller.viewModel = LeadsViewModel(realtime:MockRealtimeClient());controller.coordinator = AppCoordinator(navigationController:controller.navigationController)}}

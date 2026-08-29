@@ -1,0 +1,2 @@
+import Foundation
+@MainActor final class LeadsViewModel{var onChange:(([Lead])->Void)?;private let realtime:RealtimeClientProtocol;private(set)var leads = [Lead(name:"Owen Brooks",company:"Apex Works",stage:"Qualified"),Lead(name:"Lina Patel",company:"BrightPath",stage:"Contacted")];init(realtime:RealtimeClientProtocol){self.realtime = realtime};func start(){Task{[weak self] in guard let self else{return};for await lead in realtime.updates(){leads.insert(lead,at:0);onChange?(leads)}}}}
